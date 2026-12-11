@@ -1,11 +1,15 @@
 using Godot;
 
-[GlobalClass]
-public partial class Candle : RefCounted
+namespace candle_dungeon
 {
-  [Export]
-  public bool isFake { get; set; }
-  
-  [Export]
-  public bool isLit { get; set; }
+
+  [GlobalClass]
+  public partial class Candle : RefCounted
+  {
+    [Export]
+    public bool isFake { get; set; }
+
+    [Export]
+    public bool isLit { get; set; }
+  }
 }
