@@ -1,12 +1,11 @@
 using Godot;
 
-namespace candle_dungeon
+namespace CandleDungeon
 {
-
   [GlobalClass]
   public partial class CardEffect : Resource
   {
-    public virtual void apply()
+    public virtual void Apply()
     {
       return;
     }

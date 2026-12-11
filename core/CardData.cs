@@ -1,23 +1,23 @@
 using Godot;
 
-namespace candle_dungeon
+namespace CandleDungeon
 {
 	[GlobalClass]
 	public partial class CardData : Resource
 	{
 		[Export]
-		public string id { get; set; }
+		public string Id { get; set; }
 
 		[Export]
-		public string name { get; set; }
+		public string Name { get; set; }
 
 		[Export]
-		public string description { get; set; }
+		public string Description { get; set; }
 
 		[Export]
-		public Texture2D art { get; set; }
+		public Texture2D Art { get; set; }
 
 		[Export]
-		public CardEffect[] effects { get; set; }
+		public CardEffect[] Effects { get; set; }
 	}
 }

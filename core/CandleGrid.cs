@@ -1,22 +1,22 @@
 using Godot;
 
-namespace candle_dungeon
+namespace CandleDungeon
 {
   [GlobalClass]
   public partial class CandleGrid : RefCounted
   {
     [Export]
-    public int width { get; set; }
+    public int Width { get; set; }
 
     [Export]
-    public int height { get; set; }
+    public int Height { get; set; }
 
-    public Candle[,] cells { get; set; }
-    public Vector2I fakePos;
+    public Candle[,] Cells { get; set; }
+    public Vector2I FakePos;
 
     public static CandleGrid Generate(int w, int h, RandomNumberGenerator rng, float fill = 1)
     {
-      var grid = new CandleGrid { width = w, height = h, cells = new Candle[w, h] };
+      var grid = new CandleGrid { Width = w, Height = h, Cells = new Candle[w, h] };
       var spots = new System.Collections.Generic.List<Vector2I>();
 
       for (int y = 0; y < h; y++)
@@ -24,13 +24,13 @@ namespace candle_dungeon
         {
           if (rng.Randf() < fill)
           {
-            grid.cells[x, y] = new Candle();
+            grid.Cells[x, y] = new Candle();
             spots.Add(new Vector2I(x, y));
           }
         }
 
-      grid.fakePos = spots[rng.RandiRange(0, spots.Count - 1)];
-      grid.cells[grid.fakePos.X, grid.fakePos.Y].isFake = true;
+      grid.FakePos = spots[rng.RandiRange(0, spots.Count - 1)];
+      grid.Cells[grid.FakePos.X, grid.FakePos.Y].IsFake = true;
       
       return grid;
     }
