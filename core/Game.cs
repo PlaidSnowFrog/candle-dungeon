@@ -16,6 +16,8 @@ public partial class Game : Control
 	private RandomNumberGenerator _rng = new RandomNumberGenerator();
 	private GridContainer _grid;
 
+	private CardEffect _effect = null;
+
 	public override void _Ready()
 	{
 		_grid = GetNode<GridContainer>("Grid");
@@ -59,6 +61,11 @@ public partial class Game : Control
 	{
 		if (e is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
 		{
+			if (_effect != null) {
+				GD.Print("Effect is active");
+			}
+
+
 			if (candle.IsFake)
 			{
 				GetTree().ReloadCurrentScene();   // wrong one: silent restart of the run
