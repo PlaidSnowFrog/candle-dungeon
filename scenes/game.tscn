@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7o3w0d3ihloq"]
 
-[ext_resource type="Script" uid="uid://hp51i8trnknn" path="res://core/Game.cs" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://ccm2wgbt0fuj1" path="res://core/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dh7dn883mg7lk" path="res://core/deck.gd" id="2_yqjtg"]
 
 [node name="Game" type="Control" unique_id=973514266]
 layout_mode = 3
@@ -21,3 +22,4 @@ layout_mode = 0
 offset_left = 430.0
 offset_right = 470.0
 offset_bottom = 40.0
+script = ExtResource("2_yqjtg")
