@@ -1,3 +1,4 @@
+class_name Game
 extends Control
 
 const START_W := 3
@@ -36,7 +37,7 @@ func _build_grid() -> void:
 			var candle: Candle = _candle_grid.cells[x][y]
 
 			if candle == null:
-				# empty spot (only when fill < 1): keeps the grid aligned
+				# empty spot (only when fill < 1)
 				var spacer := Control.new()
 				spacer.custom_minimum_size = CELL_SIZE
 				_grid.add_child(spacer)
@@ -55,7 +56,7 @@ func _on_candle_input(e: InputEvent, rect: ColorRect, candle: Candle) -> void:
 			print("Effect is active")
 
 		if candle.is_fake:
-			get_tree().reload_current_scene()  # wrong one: silent restart of the run
+			get_tree().reload_current_scene()
 			return
 
 		candle.is_lit = true
@@ -78,3 +79,20 @@ func _next_level() -> void:
 	_grid_w += 1
 	_grid_h += 1
 	_build_grid()
+
+func get_candle_grid() -> CandleGrid:
+	return _candle_grid
+
+
+func refresh_candles() -> void:
+	var i := 0
+	for y in _candle_grid.height:
+		for x in _candle_grid.width:
+			var candle: Candle = _candle_grid.cells[x][y]
+			var child := _grid.get_child(i)
+			i += 1
+			if candle != null and candle.is_lit and child is ColorRect:
+				child.color = ON_COLOR
+
+	if _is_completed():
+		_next_level.call_deferred()

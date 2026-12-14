@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cmhkolsuqre0c"]
+
+[ext_resource type="Script" uid="uid://5p30rsmiri1" path="res://core/card_effect.gd" id="1_8ttoi"]
+[ext_resource type="Texture2D" uid="uid://2kxbay84d7hg" path="res://icon.svg" id="1_ylcdk"]
+[ext_resource type="Script" uid="uid://b2wlih04ks2ls" path="res://core/card_data.gd" id="2_hcr5e"]
+[ext_resource type="Script" uid="uid://f4wmlem5fx2l" path="res://effects/guess.gd" id="3_i1132"]
+
+[sub_resource type="Resource" id="Resource_ylcdk"]
+script = ExtResource("3_i1132")
+metadata/_custom_type_script = "uid://f4wmlem5fx2l"
+
+[resource]
+script = ExtResource("2_hcr5e")
+id = "test_card"
+name = "Test"
+description = "This is a test card used during development."
+art = ExtResource("1_ylcdk")
+effects = Array[ExtResource("1_8ttoi")]([SubResource("Resource_ylcdk")])
+metadata/_custom_type_script = "uid://b2wlih04ks2ls"

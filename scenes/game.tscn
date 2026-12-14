@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ccm2wgbt0fuj1" path="res://core/game.gd" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dh7dn883mg7lk" path="res://core/deck.gd" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://b2wlih04ks2ls" path="res://core/card_data.gd" id="3_lbhrr"]
+[ext_resource type="Resource" uid="uid://cmhkolsuqre0c" path="res://cards/test_card.tres" id="4_iywne"]
 
 [node name="Game" type="Control" unique_id=973514266]
 layout_mode = 3
@@ -23,3 +25,4 @@ offset_left = 430.0
 offset_right = 470.0
 offset_bottom = 40.0
 script = ExtResource("2_yqjtg")
+cards = Array[ExtResource("3_lbhrr")]([ExtResource("4_iywne")])
